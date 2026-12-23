@@ -1,0 +1,88 @@
+{
+    // ─────────────── HTTP-серверы ───────────────
+    // Порт основного API (Ollama + OpenAI-совместимый + Bridge SSE).
+    // Сюда стучится и клиент DSH Desktop Beta, и Chrome-плагин
+    // (по /events, /log).
+    "port": 11436,
+
+    // Порт сервера регистрации Chrome-плагина.
+    // Плагин (project 5) регистрируется здесь через /api/plugin/register
+    // и шлёт heartbeat.
+    "pluginPort": 11437,
+
+    // ─────────────── Таймауты и лимиты ───────────────
+    // Watchdog: сколько миллисекунд ждём стрим-ответ от плагина,
+    // прежде чем вернуть ошибку клиенту.
+    "watchdogTimeoutMs": 120000,
+
+    // Максимальный размер одного вложения (байт).
+    "maxFileBytes": 20971520,
+
+    // Максимальный суммарный размер всех вложений (байт).
+    "maxTotalBytes": 52428800,
+
+    // ─────────────── Консоль и отладка ───────────────
+    // Ширина консоли для word-wrap при печати стрима.
+    // Приоритет: -Dds.console.width > env COLUMNS > это значение.
+    "consoleWidth": 120,
+
+    // Печатать входящие JSON-запросы в консоль (для отладки).
+    "debug": false,
+
+    // ─────────────── Модели ───────────────
+    // Имя «главной» модели (fallback).
+    "modelName": "VirtualDeepseek",
+
+    // Список моделей, которые будут видны клиенту в /api/tags и /v1/models.
+    "models": [
+        {
+            "model":       "VirtualDeepseekThink",
+            "thinking":    true,
+            "smartSearch": false,
+            "description": "Рассуждающая модель DeepSeek (Deep Think)"
+        },
+        {
+            "model":       "VirtualDeepseek",
+            "thinking":    false,
+            "smartSearch": false,
+            "description": "Обычная модель DeepSeek (без рассуждения)"
+        },
+        {
+            "model":       "VirtualDeepseekThinkSearch",
+            "thinking":    true,
+            "smartSearch": true,
+            "description": "Рассуждающая модель DeepSeek + поиск в интернете"
+        },
+        {
+            "model":       "VirtualDeepseekSearch",
+            "thinking":    false,
+            "smartSearch": true,
+            "description": "Обычная модель DeepSeek + поиск в интернете"
+        }
+    ],
+
+    // ─────────────── Прочее ───────────────
+    "deepseekUrl": "https://chat.deepseek.com/",
+    "stableCompletionIds": false,
+
+    // ─────────────── API-ключи ───────────────
+    // Список допустимых API-ключей (заголовки Authorization: Bearer ...,
+    // x-api-key или api-key).
+    //
+    // Может быть:
+    //   []                    — список не задан: принимать любой непустой ключ
+    //                           (или без ключа, если allowEmptyApiKey=true);
+    //   ["sk-virtual-1"]      — один ключ;
+    //   ["sk-1", "sk-2", ...] — несколько ключей (например, для разных клиентов).
+    //
+    // Пример для DSH Desktop Beta:
+    //   "apiKeys": ["sk-virtual-1"]
+    // В настройках провайдера DSH укажите API Key = sk-virtual-1.
+    "apiKeys": ["sk-1111111111111-1"],
+
+    // Разрешать ли запросы без API-ключа.
+    //   true  — локальный режим: можно без ключа, любой непустой ключ принимается,
+    //           если apiKeys пуст;
+    //   false — клиент обязан прислать ключ.
+    "allowEmptyApiKey": true
+}

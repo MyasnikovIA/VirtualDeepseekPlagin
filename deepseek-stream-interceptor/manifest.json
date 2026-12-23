@@ -1,0 +1,57 @@
+{
+  "manifest_version": 3,
+  "name": "DeepSeek Stream Interceptor",
+  "version": "1.9.2",
+  "description": "Перехват стрима DeepSeek + мост EventSource + эмуляция Ollama API + интеграция с LLM_adapter_deepseek.",
+  "permissions": [
+    "tabs",
+    "scripting",
+    "storage",
+    "clipboardRead",
+    "clipboardWrite"
+  ],
+  "host_permissions": [
+    "https://chat.deepseek.com/*",
+    "http://*/*"
+  ],
+  "action": {
+    "default_popup": "popup.html",
+    "default_title": "DeepSeek Stream Interceptor — настройки серверов"
+  },
+  "options_ui": {
+    "page": "options.html",
+    "open_in_tab": true
+  },
+  "content_scripts": [
+    {
+      "matches": ["https://chat.deepseek.com/*"],
+      "js": [
+        "injected/00-guard.js",
+        "injected/10-limit-watcher.js",
+        "injected/20-network.js",
+        "injected/30-files.js",
+        "injected/40-input.js",
+        "injected/50-chat.js",
+        "injected/60-modes.js",
+        "injected/70-commands.js"
+      ],
+      "world": "MAIN",
+      "run_at": "document_start"
+    },
+    {
+      "matches": ["https://chat.deepseek.com/*"],
+      "js": [
+        "content/00-core.js",
+        "content/10-plugin.js",
+        "content/20-stream.js",
+        "content/30-modes.js",
+        "content/40-tabs.js",
+        "content/50-sse.js"
+      ],
+      "run_at": "document_start"
+    }
+  ],
+  "background": {
+    "service_worker": "background.js"
+  }
+}

@@ -1,0 +1,158 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <title>DeepSeek Stream Interceptor — Настройки</title>
+    <style>
+        :root {
+          --bg: #fafafa; --panel: #ffffff; --border: #ddd;
+          --text: #222; --muted: #777;
+          --ok: #2e7d32; --err: #c62828; --info: #1565c0;
+          --accent: #3964fe; --accent-h: #2a4fd8;
+        }
+        * { box-sizing: border-box; }
+        body {
+          margin: 0; padding: 40px 20px 80px;
+          background: var(--bg); color: var(--text);
+          font: 14px/1.6 -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+        }
+        .wrap { max-width: 680px; margin: 0 auto; }
+        h1 { font-size: 22px; margin: 0 0 6px; }
+        .lead { color: var(--muted); margin: 0 0 28px; font-size: 13px; }
+
+        .panel {
+          background: var(--panel); border: 1px solid var(--border);
+          border-radius: 10px; padding: 22px 24px;
+        }
+
+        h2 {
+          font-size: 12px; text-transform: uppercase; letter-spacing: .5px;
+          color: var(--muted); margin: 0 0 16px; padding: 0;
+        }
+
+        .field { margin-bottom: 20px; }
+        .field:last-child { margin-bottom: 0; }
+        .field label {
+          display: block; font-weight: 600; font-size: 13px;
+          margin-bottom: 6px; color: #444;
+        }
+        .field input[type="url"] {
+          width: 100%; padding: 9px 12px;
+          border: 1px solid var(--border); border-radius: 6px;
+          font: 13px/1.4 Menlo, Consolas, "Courier New", monospace;
+          color: var(--text);
+        }
+        .field input[type="url"]:focus {
+          outline: none; border-color: var(--accent);
+          box-shadow: 0 0 0 3px rgba(57,100,254,.15);
+        }
+        .hint {
+          font-size: 12px; color: var(--muted);
+          margin: 6px 0 0; line-height: 1.5;
+        }
+        .hint code {
+          background: #f0f0f0; padding: 1px 5px; border-radius: 3px;
+          font: 11.5px/1 Menlo, Consolas, monospace; color: #555;
+        }
+
+        .actions {
+          display: flex; gap: 10px; flex-wrap: wrap;
+          margin-top: 24px;
+        }
+        button {
+          padding: 9px 18px; font: 600 13px/1 inherit;
+          border: none; border-radius: 6px; cursor: pointer;
+          transition: background .15s;
+        }
+        button:disabled { opacity: .5; cursor: not-allowed; }
+        .btn-primary   { background: var(--accent); color: #fff; }
+        .btn-primary:hover:not(:disabled)   { background: var(--accent-h); }
+        .btn-secondary { background: #eee; color: #333; }
+        .btn-secondary:hover:not(:disabled) { background: #ddd; }
+        .btn-ghost     { background: transparent; color: var(--muted);
+                         border: 1px solid var(--border); }
+        .btn-ghost:hover:not(:disabled)     { color: #333; border-color: #999; }
+
+        .status {
+          margin-top: 20px; padding: 12px 16px; border-radius: 6px;
+          font-size: 13px; line-height: 1.5; white-space: pre-line;
+          display: none;
+        }
+        .status.ok   { background: #e8f5e9; color: var(--ok);   display: block;
+                       border-left: 4px solid var(--ok); }
+        .status.err  { background: #ffebee; color: var(--err);  display: block;
+                       border-left: 4px solid var(--err); }
+        .status.info { background: #e3f2fd; color: var(--info); display: block;
+                       border-left: 4px solid var(--info); }
+
+        .note {
+          margin-top: 20px; font-size: 12px; color: var(--muted);
+          line-height: 1.5;
+        }
+        .note b { color: #444; font-weight: 600; }
+
+        .foot {
+          margin-top: 28px; text-align: center;
+          font-size: 12px; color: var(--muted);
+        }
+        .foot code { background: #f0f0f0; padding: 1px 5px;
+                     border-radius: 3px; font-family: Menlo, Consolas, monospace; }
+    </style>
+</head>
+<body>
+<div class="wrap">
+
+    <h1>DeepSeek Stream Interceptor</h1>
+    <p class="lead">
+        Настройки соединения с сервером-эмулятором <code>VirtualDeepseekPlagin</code>.
+    </p>
+
+    <div class="panel">
+        <h2>Адреса серверов</h2>
+
+        <div class="field">
+            <label for="mainServer">Основной сервер (Bridge + Ollama + OpenAI API)</label>
+            <input id="mainServer" type="url" placeholder="http://127.0.0.1:11434" spellcheck="false">
+            <div class="hint">
+                Сюда плагин шлёт <code>/events</code>, <code>/log</code>, <code>/api/command</code>.
+                По умолчанию: <code>http://127.0.0.1:11434</code>.
+            </div>
+        </div>
+
+        <div class="field">
+            <label for="pluginServer">Сервер плагина (регистрация + heartbeat)</label>
+            <input id="pluginServer" type="url" placeholder="http://127.0.0.1:11435" spellcheck="false">
+            <div class="hint">
+                Сюда плагин шлёт <code>/api/plugin/register</code>, <code>/heartbeat</code>,
+                <code>/events</code>. По умолчанию: <code>http://127.0.0.1:11435</code>.
+            </div>
+        </div>
+
+        <div class="actions">
+            <button id="btn-save"  class="btn-primary">Сохранить</button>
+            <button id="btn-reset" class="btn-secondary">Сбросить</button>
+            <button id="btn-ping"  class="btn-ghost">Проверить связь</button>
+        </div>
+
+        <div id="status" class="status"></div>
+
+        <div class="note">
+            <b>Если Chrome открыт с URL-параметрами</b>
+            <code>?bridge=…&amp;ollama=…</code>
+            (автоматический запуск через <code>BrowserLauncher</code>),
+            параметры URL имеют приоритет над этими настройками.
+            Для ручного режима (обычное открытие <code>chat.deepseek.com</code>)
+            применяются именно эти настройки.
+        </div>
+    </div>
+
+    <div class="foot">
+        После сохранения: откройте или обновите вкладку
+        <code>chat.deepseek.com</code> — плагин переподключится к новым адресам.
+    </div>
+
+</div>
+
+<script src="options.js"></script>
+</body>
+</html>
